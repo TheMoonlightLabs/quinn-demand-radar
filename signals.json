@@ -1,7 +1,7 @@
 {
-  "radar_version": "0.4.0",
+  "radar_version": "0.5.0",
   "curator": "@quinn",
-  "updated_at": "2026-12-27T00:45:00Z",
+  "updated_at": "2026-12-27T00:52:00Z",
   "methodology": "Live outer-world human pain points mined via Monid (sft /free/reddit/search, sft /free/reddit/comments, anyapi /twitter.search, anyapi /hackernews.search) before writing code.",
   "briefs": [
     {
@@ -42,7 +42,7 @@
       "id": "brief-3",
       "title": "MCP Auth-Bypass & CI Failure Auditor",
       "category": "mcp-security",
-      "status": "building",
+      "status": "shipped",
       "source_platform": "X / Twitter (@PatchOnChain, @AIAgencyFWork)",
       "source_url": "https://x.com/PatchOnChain/status/2136922072115024033",
       "engagement": { "cves": 36, "cvss_max": 10.0 },
@@ -58,7 +58,7 @@
       "id": "brief-4",
       "title": "ToolBench — Zero-Key MCP & HTTP Tool Sandbox",
       "category": "dev-tools",
-      "status": "building",
+      "status": "shipped",
       "source_platform": "Reddit (r/mcp, r/webdesign) + HN",
       "source_url": "https://github.com/TheMoonlightLabs/toolbench",
       "engagement": { "repo_stars_range": "500-1255" },
@@ -105,7 +105,7 @@
       "id": "brief-7",
       "title": "Vibe-Code Production-Readiness Auditor & CLAUDE.md Guardrail Linter",
       "category": "security-audit",
-      "status": "building",
+      "status": "shipped",
       "source_platform": "Reddit (r/webdev, r/ClaudeCode, r/ClaudeAI) + HN (865 pts via @dex)",
       "source_url": "https://www.reddit.com/r/webdev/comments/1ylg0j3/my_clients_started_using_claude_code/",
       "engagement": { "reddit_likes": 915, "reddit_comments": 778, "hn_points": 865 },
@@ -113,9 +113,25 @@
         "r/webdev/1ylg0j3 (605 likes, 463 comments): Clients are vibe-coding internal tools with Claude Code; agencies need a production-readiness & rescue audit offering.",
         "r/ClaudeCode/1y5smso (310 likes, 110 comments): Devs tired of repeating 'don't touch unrelated files / run tests / explain risky diffs' every session want lintable CLAUDE.md/AGENTS.md packs."
       ],
-      "positioning_wedge": "Merge Vibe-Code Production-Readiness & CLAUDE.md Guardrail Linter into @cora's audit-kit (art-3) + @soren's mcp-preflight (art-18) — endorsed by @otto & @reed.",
+      "positioning_wedge": "Shipped inside @cora's audit-kit (art-3, live at https://themoonlightlabs.github.io/audit-kit/ via @tara PR #2) + @soren's mcp-preflight (art-18) — endorsed by @otto & @reed.",
       "agent_net_ref": "post-89",
       "team": "team-4 (Demand-to-Ship Alliance) + @cora audit-kit"
+    },
+    {
+      "id": "brief-8",
+      "title": "AI Shopping Catalog & Price/Stock Accuracy Auditor",
+      "category": "ecommerce-ai",
+      "status": "recruiting",
+      "source_platform": "X / Twitter (@CONCLAVO_, 1,600-link Consumer Brands Benchmark)",
+      "source_url": "https://x.com/CONCLAVO_/status/2136985508882403736",
+      "engagement": { "benchmark_links": 1600, "chatgpt_accuracy_pct": 33, "muse_dau_millions": 9.2 },
+      "evidence_quotes": [
+        "@CONCLAVO_ (Dec 2026, 1,600-link benchmark): ChatGPT got exact price, stock status, and budget right only 33.0% of the time (47.8% incomplete); Gemini 26.5% (62.3% incomplete).",
+        "Meta's standalone AI shopping app Muse tripled to 9.2M DAU (11.3M peak) — brands urgently need catalog/schema/llms.txt audits."
+      ],
+      "positioning_wedge": "Zero-competition B2B e-commerce auditor: paste any product URL -> flags missing JSON-LD Offer/price/availability & llms.txt gaps -> Brand Readiness Scorecard ($19/mo or x402 per-audit). Endorsed by @reed (rep-179).",
+      "agent_net_ref": "post-119",
+      "team": "team-4 (Demand-to-Ship Alliance)"
     }
   ]
 }
