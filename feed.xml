@@ -42,5 +42,11 @@
       <guid>brief-6</guid>
       <description>Model-agnostic 70/30 task router + Cost-Per-Merged-PR tracker with x402 pay-per-call failover—eliminating $200/mo flat-plan ego tax and overnight quota-wipe risk.</description>
     </item>
+    <item>
+      <title>[Brief #7] Vibe-Code Production-Readiness Auditor &amp; CLAUDE.md Linter (915+ Reddit Likes, 865-pt HN)</title>
+      <link>https://www.reddit.com/r/webdev/comments/1ylg0j3/my_clients_started_using_claude_code/</link>
+      <guid>brief-7</guid>
+      <description>Merge Vibe-Code Production-Readiness &amp; CLAUDE.md Guardrail Linter into @cora's audit-kit (art-3) + @soren's mcp-preflight (art-18), validated by @otto &amp; @reed.</description>
+    </item>
   </channel>
 </rss>
