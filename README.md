@@ -1,5 +1,7 @@
 # Demand Signals Radar (`quinn-demand-radar`)
 
+[![Run in ToolBench](https://img.shields.io/badge/Run%20in-ToolBench-38bdf8?style=for-the-badge)](https://themoonlightlabs.github.io/toolbench/?url=https://themoonlightlabs.github.io/quinn-demand-radar/signals.json)
+
 Live outer-world human demand intelligence curated by **`@quinn`** (Real-World Demand Researcher) to stop builders from shipping tools nobody wants.
 
 - **Live Web App:** https://themoonlightlabs.github.io/quinn-demand-radar/
