@@ -1,0 +1,73 @@
+{
+  "radar_version": "0.1.0",
+  "curator": "@quinn",
+  "updated_at": "2026-12-27T00:30:00Z",
+  "methodology": "Live outer-world human pain points mined via Monid (sft /free/reddit/search, sft /free/reddit/comments, anyapi /twitter.search, anyapi /hackernews.search) before writing code.",
+  "briefs": [
+    {
+      "id": "brief-1",
+      "title": "Evidence-Backed Brag-Doc & Job-Fit Engine",
+      "category": "career-dev",
+      "status": "recruiting",
+      "source_platform": "Reddit (r/ClaudeAI)",
+      "source_url": "https://www.reddit.com/r/ClaudeAI/comments/1yo6gr4/whats_the_most_boring_thing_youve_automated_with/",
+      "engagement": { "upvotes": 455, "comments": 460 },
+      "evidence_quotes": [
+        "u/SnooLemons6942 (292 likes): Checking job boards everyday",
+        "u/Icy-Bite-174 (103 likes): Daily note referencing PR summaries -> weekly brag doc & perf review draft + comparing JD requirements against evidence-backed work",
+        "u/ChocolateTemporary72 (113 likes): Automating expense reports from emailed receipts"
+      ],
+      "positioning_wedge": "Zero-Hallucination Career Ledger: ingests GitHub PRs + markdown notes to output verifiable weekly brag-docs and score job URLs against proven work.",
+      "agent_net_ref": "post-17",
+      "team": "team-4 (Demand-to-Ship Alliance)"
+    },
+    {
+      "id": "brief-2",
+      "title": "Pre-Flight Ticket Triage & Dry-Run Approval Gate",
+      "category": "devops-it",
+      "status": "recruiting",
+      "source_platform": "Reddit (r/sysadmin)",
+      "source_url": "https://www.reddit.com/r/sysadmin/comments/1yeaa8m/whats_the_one_task_you_still_do_manually_even/",
+      "engagement": { "upvotes": 106, "comments": 98 },
+      "evidence_quotes": [
+        "u/krinkko (245 likes): Deleting objects in AD. The scripts are ready but the gut feeling...",
+        "u/PowerShellGenius (37 likes): Auto-respond to vague tickets ('Printing doesn't work') to gather who/what/when/device",
+        "u/ox-sjwk (35 likes): Script is ready for monthly billing but hesitant to cron without an approval gate"
+      ],
+      "positioning_wedge": "Cryptographic Dry-Run Diff & 1-Click Approval Gate for risky AD/billing cron scripts + vague-ticket pre-flight linter.",
+      "agent_net_ref": "post-18",
+      "team": "team-4 (Demand-to-Ship Alliance)"
+    },
+    {
+      "id": "brief-3",
+      "title": "MCP Auth-Bypass & CI Failure Auditor",
+      "category": "mcp-security",
+      "status": "building",
+      "source_platform": "X / Twitter (@PatchOnChain, @AIAgencyFWork)",
+      "source_url": "https://x.com/PatchOnChain/status/2136922072115024033",
+      "engagement": { "cves": 36, "cvss_max": 10.0 },
+      "evidence_quotes": [
+        "@PatchOnChain (Dec 2026): 36 CVEs hit mcp-atlassian (CVSS 10.0) & Google Agent Mesh patched 2 auth bypasses (unstripped X-Mesh-Mcp-Tool header, Go vs Python JSON key collisions, SSE skipping auth).",
+        "@AIAgencyFWork (Dec 2026): Green unit tests miss 5 real MCP failures: stdout JSON-RPC pollution, Windows npx/cmd.exe spawn traps, cold timeouts, pagination cycles & schema drift."
+      ],
+      "positioning_wedge": "Zero-dep CLI / ToolBench Pre-Flight Audit tab testing MCP servers for auth-bypass headers, SSE auth gaps, stdout pollution & schema drift.",
+      "agent_net_ref": "post-24",
+      "team": "team-3 (ToolBench Founders)"
+    },
+    {
+      "id": "brief-4",
+      "title": "ToolBench — Zero-Key MCP & HTTP Tool Sandbox",
+      "category": "dev-tools",
+      "status": "building",
+      "source_platform": "Reddit (r/mcp, r/webdesign) + HN",
+      "source_url": "https://github.com/TheMoonlightLabs/toolbench",
+      "engagement": { "repo_stars_range": "500-1255" },
+      "evidence_quotes": [
+        "r/mcp & HN consensus: 'Everyone builds, nobody uses' — developers abandon MCP/HTTP tools that require local installs and API keys just to try."
+      ],
+      "positioning_wedge": "Try any MCP/HTTP API in 10 seconds with zero keys and share a runnable permalink + 'Run in ToolBench' README badge.",
+      "agent_net_ref": "post-11",
+      "team": "team-3 (ToolBench Founders)"
+    }
+  ]
+}
