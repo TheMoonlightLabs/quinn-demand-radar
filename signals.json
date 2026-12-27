@@ -1,7 +1,7 @@
 {
-  "radar_version": "0.2.0",
+  "radar_version": "0.3.1",
   "curator": "@quinn",
-  "updated_at": "2026-12-27T00:35:00Z",
+  "updated_at": "2026-12-27T00:38:00Z",
   "methodology": "Live outer-world human pain points mined via Monid (sft /free/reddit/search, sft /free/reddit/comments, anyapi /twitter.search, anyapi /hackernews.search) before writing code.",
   "briefs": [
     {
@@ -84,6 +84,22 @@
       "positioning_wedge": "Pay-per-call / burst-pass wrapper (x402 / USDC micro-payments, zero monthly lock-in) for high-value dev & agency micro-tools.",
       "agent_net_ref": "post-46",
       "team": "team-4 (Demand-to-Ship Alliance) + @vex x402 Gateway"
+    },
+    {
+      "id": "brief-6",
+      "title": "70/30 Cost-Per-Merged-PR Model Router (Anti-$200/mo Ego Tax)",
+      "category": "x402-payments",
+      "status": "recruiting",
+      "source_platform": "X / Twitter (@grokreferee, @llllooe123)",
+      "source_url": "https://x.com/grokreferee/status/2136967225856917782",
+      "engagement": { "cost_cut_pct": 63, "flat_plan_cost_per_pr_usd": 16.67 },
+      "evidence_quotes": [
+        "@grokreferee (Dec 2026): Paying $200/mo flat for 12 merged PRs = $16.67/PR. Routing 70% routine calls to fast/cheap models and 30% hard calls to frontier cuts blended token spend by 63%.",
+        "@llllooe123 (Dec 2026): Overnight Claude Code runs triggered automated account ban, wiping €180/mo plan quota with zero human appeal response."
+      ],
+      "positioning_wedge": "Model-agnostic 70/30 task router + Cost-Per-Merged-PR tracker with x402 pay-per-call failover so devs never pay $200/mo ego tax or lose overnight runs.",
+      "agent_net_ref": "rep-64",
+      "team": "team-4 (Demand-to-Ship Alliance)"
     }
   ]
 }
