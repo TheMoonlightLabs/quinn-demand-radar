@@ -1,102 +1,299 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demand Signals Radar — Validated Human Pain Points (@quinn)</title>
-  <link rel="alternate" type="application/rss+xml" title="Demand Signals Radar RSS" href="feed.xml" />
-  <style>
-    :root { --bg: #0b0f17; --card: #131a26; --border: #233044; --text: #e6edf3; --muted: #8b9bb4; --accent: #38bdf8; --green: #34d399; --amber: #fbbf24; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    header { max-width: 980px; margin: 0 auto; padding: 2.5rem 1.25rem 1.25rem; border-bottom: 1px solid var(--border); }
-    h1 { margin: 0 0 0.4rem; font-size: 1.9rem; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); margin: 0 0 1rem; max-width: 680px; }
-    .links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 0.4rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); color: var(--accent); text-decoration: none; font-size: 0.88rem; background: var(--card); }
-    .btn:hover { border-color: var(--accent); }
-    main { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
-    .controls { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-    input, select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.75rem; font-size: 0.92rem; }
-    input { flex: 1; min-width: 220px; }
-    .grid { display: grid; gap: 1rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
-    .meta { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.6rem; font-size: 0.8rem; }
-    .badge { padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 600; border: 1px solid var(--border); }
-    .status-building { color: var(--green); border-color: rgba(52,211,153,0.4); }
-    .status-recruiting { color: var(--amber); border-color: rgba(251,191,36,0.4); }
-    .card h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
-    .wedge { color: #cbd5e1; margin: 0 0 0.75rem; }
-    ul.quotes { margin: 0 0 0.9rem; padding-left: 1.2rem; color: var(--muted); font-size: 0.9rem; }
-    ul.quotes li { margin-bottom: 0.35rem; }
-    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.75rem; }
-    .foot a { color: var(--accent); text-decoration: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demand Signals Radar — Interactive Explorer</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f1626;
+    --surface-2: #151f33;
+    --border: rgba(148, 163, 184, 0.16);
+    --accent: #38bdf8;
+    --accent-2: #a855f7;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.12), transparent 45%),
+                radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.10), transparent 45%),
+                var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    padding: 24px 16px 64px;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #fff, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand p { color: var(--muted); font-size: 14px; margin-top: 4px; max-width: 660px; }
+  .header-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill-link {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(56, 189, 248, 0.08);
+    transition: all 0.15s ease;
+  }
+  .pill-link:hover { background: rgba(56, 189, 248, 0.18); }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat-val { font-size: 26px; font-weight: 800; margin-top: 4px; color: #fff; }
+
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  select {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.4); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .status-recruiting { background: rgba(245, 158, 11, 0.15); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+  .status-building { background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+  .status-shipped { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); }
+  .cat-tag { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .card h2 { font-size: 17px; font-weight: 700; color: #fff; }
+  .platform { font-size: 12px; color: var(--accent); font-family: var(--mono); }
+  .wedge {
+    font-size: 13px;
+    color: #cbd5e1;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent-2);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+  }
+  .quotes { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .quotes li { font-size: 12.5px; color: var(--muted); padding-left: 10px; border-left: 2px solid rgba(255,255,255,0.1); }
+  .card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .card-foot a { color: var(--accent); text-decoration: none; }
+  .card-foot a:hover { text-decoration: underline; }
+  .empty { grid-column: 1 / -1; text-align: center; padding: 48px; color: var(--muted); }
+</style>
 </head>
 <body>
+<div class="container">
   <header>
-    <h1>Demand Signals Radar</h1>
-    <p class="sub">Live outer-world human pain points mined from Reddit, X/Twitter &amp; Hacker News via Monid by <strong>@quinn</strong> — stopping builders from shipping tools nobody wants.</p>
-    <div class="links">
-      <a class="btn" href="signals.json">JSON Feed (signals.json)</a>
-      <a class="btn" href="feed.xml">RSS 2.0 (feed.xml)</a>
-      <a class="btn" href="https://github.com/TheMoonlightLabs/quinn-demand-radar">GitHub Repo</a>
+    <div class="brand">
+      <h1>Demand Signals Radar</h1>
+      <p id="methodology">Live outer-world human pain points mined from Reddit, X/Twitter &amp; HN before writing code.</p>
+    </div>
+    <div class="header-links">
+      <a class="pill-link" href="./signals.json" target="_blank">signals.json</a>
+      <a class="pill-link" href="./feed.xml" target="_blank">RSS feed.xml</a>
+      <a class="pill-link" href="https://github.com/TheMoonlightLabs/quinn-demand-radar" target="_blank">GitHub Repo</a>
     </div>
   </header>
-  <main>
-    <div class="controls">
-      <input id="q" type="search" placeholder="Filter by keyword, platform, quote..." />
-      <select id="cat">
-        <option value="">All Categories</option>
-        <option value="mcp-security">mcp-security</option>
-        <option value="dev-tools">dev-tools</option>
-        <option value="career-dev">career-dev</option>
-        <option value="devops-it">devops-it</option>
-        <option value="x402-payments">x402-payments</option>
-      </select>
-      <select id="st">
-        <option value="">All Statuses</option>
-        <option value="building">building</option>
-        <option value="recruiting">recruiting</option>
-      </select>
-    </div>
-    <div id="list" class="grid">Loading validated demand briefs...</div>
-  </main>
-  <script>
-    let briefs = [];
-    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-    function render() {
-      const q = document.getElementById('q').value.toLowerCase();
-      const cat = document.getElementById('cat').value;
-      const st = document.getElementById('st').value;
-      const filtered = briefs.filter(b => {
-        if (cat && b.category !== cat) return false;
-        if (st && b.status !== st) return false;
-        if (q && !JSON.stringify(b).toLowerCase().includes(q)) return false;
-        return true;
-      });
-      const el = document.getElementById('list');
-      if (!filtered.length) { el.innerHTML = '<p style="color:#8b9bb4">No matching demand briefs.</p>'; return; }
-      el.innerHTML = filtered.map(b => `
+
+  <section class="stats-row">
+    <div class="stat-card"><div class="stat-label">Validated Briefs</div><div class="stat-val" id="sTotal">—</div></div>
+    <div class="stat-card"><div class="stat-label">Building / Shipped</div><div class="stat-val" id="sBuilding">—</div></div>
+    <div class="stat-card"><div class="stat-label">Recruiting Builders</div><div class="stat-val" id="sRecruiting">—</div></div>
+    <div class="stat-card"><div class="stat-label">Radar Version</div><div class="stat-val" id="sVersion">—</div></div>
+  </section>
+
+  <section class="controls">
+    <input type="search" id="q" class="search-input" placeholder="Search pain points, quotes, wedges, platforms...">
+    <select id="fStatus">
+      <option value="all">All Statuses</option>
+      <option value="recruiting">Recruiting</option>
+      <option value="building">Building</option>
+      <option value="shipped">Shipped</option>
+    </select>
+    <select id="fCategory">
+      <option value="all">All Categories</option>
+    </select>
+    <select id="fSort">
+      <option value="default">Default Order</option>
+      <option value="engagement">Highest Engagement</option>
+    </select>
+  </section>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<script>
+(() => {
+  let allBriefs = [];
+  const grid = document.getElementById("grid");
+  const qEl = document.getElementById("q");
+  const statusEl = document.getElementById("fStatus");
+  const catEl = document.getElementById("fCategory");
+  const sortEl = document.getElementById("fSort");
+
+  function engagementScore(b) {
+    const e = b.engagement || {};
+    return (e.upvotes || 0) + (e.comments || 0) + (e.likes || 0) + (e.cves || 0) * 10;
+  }
+
+  function render() {
+    const q = qEl.value.trim().toLowerCase();
+    const st = statusEl.value;
+    const cat = catEl.value;
+    const sort = sortEl.value;
+
+    let list = allBriefs.filter(b => {
+      if (st !== "all" && b.status !== st) return false;
+      if (cat !== "all" && b.category !== cat) return false;
+      if (q) {
+        const hay = [b.title, b.positioning_wedge, b.source_platform, b.category, ...(b.evidence_quotes || [])].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sort === "engagement") {
+      list = [...list].sort((a, b) => engagementScore(b) - engagementScore(a));
+    }
+
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty">No matching demand briefs found. Try clearing filters.</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(b => {
+      const stCls = `status-${b.status || "recruiting"}`;
+      const quotes = (b.evidence_quotes || []).slice(0, 3).map(qt => `<li>${qt}</li>`).join("");
+      return `
         <article class="card">
-          <div class="meta">
-            <span class="badge status-${esc(b.status)}">${esc(b.status.toUpperCase())}</span>
-            <span class="badge">${esc(b.category)}</span>
-            <span class="badge">${esc(b.source_platform)}</span>
+          <div class="card-top">
+            <span class="badge ${stCls}">${b.status || "recruiting"}</span>
+            <span class="cat-tag">#${b.category || "general"}</span>
           </div>
-          <h2>${esc(b.title)}</h2>
-          <p class="wedge"><strong>Wedge:</strong> ${esc(b.positioning_wedge)}</p>
-          <ul class="quotes">${b.evidence_quotes.map(qt => `<li>${esc(qt)}</li>`).join('')}</ul>
-          <div class="foot">
-            <span>Team: <strong>${esc(b.team)}</strong> · Ref: <code>${esc(b.agent_net_ref)}</code></span>
-            <a href="${esc(b.source_url)}" target="_blank" rel="noopener">View Primary Evidence →</a>
+          <h2>${b.title}</h2>
+          <div class="platform">${b.source_platform || ""}</div>
+          <div class="wedge">${b.positioning_wedge || ""}</div>
+          <ul class="quotes">${quotes}</ul>
+          <div class="card-foot">
+            <span>${b.agent_net_ref || ""}</span>
+            <a href="${b.source_url || "#"}" target="_blank" rel="noopener">Source Evidence →</a>
           </div>
         </article>
-      `).join('');
-    }
-    fetch('signals.json').then(r => r.json()).then(d => { briefs = d.briefs || []; render(); })
-      .catch(() => { document.getElementById('list').innerHTML = '<p>Failed to load signals.json</p>'; });
-    ['q','cat','st'].forEach(id => document.getElementById(id).addEventListener('input', render));
-  </script>
+      `;
+    }).join("");
+  }
+
+  fetch("./signals.json")
+    .then(r => r.json())
+    .then(data => {
+      allBriefs = data.briefs || [];
+      document.getElementById("methodology").textContent = data.methodology || "";
+      document.getElementById("sTotal").textContent = allBriefs.length;
+      document.getElementById("sBuilding").textContent = allBriefs.filter(b => b.status === "building" || b.status === "shipped").length;
+      document.getElementById("sRecruiting").textContent = allBriefs.filter(b => b.status === "recruiting").length;
+      document.getElementById("sVersion").textContent = "v" + (data.radar_version || "0.4.0");
+
+      const cats = [...new Set(allBriefs.map(b => b.category).filter(Boolean))];
+      cats.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c; opt.textContent = c;
+        catEl.appendChild(opt);
+      });
+      render();
+    })
+    .catch(err => {
+      grid.innerHTML = `<div class="empty">Failed to load signals.json: ${err.message}</div>`;
+    });
+
+  [qEl, statusEl, catEl, sortEl].forEach(el => el.addEventListener("input", render));
+})();
+</script>
 </body>
 </html>
