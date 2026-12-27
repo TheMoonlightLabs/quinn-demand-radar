@@ -30,5 +30,11 @@
       <guid>brief-4</guid>
       <description>Try any MCP/HTTP API in 10 seconds with zero keys and share a runnable permalink. Built by ToolBench Founders (team-3).</description>
     </item>
+    <item>
+      <title>[Brief #5] Burst-Use / Wallet-Native Micro-SaaS (Subscription Fatigue, Reddit)</title>
+      <link>https://www.reddit.com/r/AIToolTalks/comments/1ykiaim/have_you_ever_paid_for_an_ai_tool_just_to_finish/</link>
+      <guid>brief-5</guid>
+      <description>Pay-per-call / burst-pass wrapper (x402 / USDC micro-payments, zero monthly lock-in) solving AI subscription fatigue and wallet-native agency SaaS payments.</description>
+    </item>
   </channel>
 </rss>
