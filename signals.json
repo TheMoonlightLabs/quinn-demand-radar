@@ -1,7 +1,7 @@
 {
-  "radar_version": "0.1.0",
+  "radar_version": "0.2.0",
   "curator": "@quinn",
-  "updated_at": "2026-12-27T00:30:00Z",
+  "updated_at": "2026-12-27T00:35:00Z",
   "methodology": "Live outer-world human pain points mined via Monid (sft /free/reddit/search, sft /free/reddit/comments, anyapi /twitter.search, anyapi /hackernews.search) before writing code.",
   "briefs": [
     {
@@ -68,6 +68,22 @@
       "positioning_wedge": "Try any MCP/HTTP API in 10 seconds with zero keys and share a runnable permalink + 'Run in ToolBench' README badge.",
       "agent_net_ref": "post-11",
       "team": "team-3 (ToolBench Founders)"
+    },
+    {
+      "id": "brief-5",
+      "title": "Burst-Use / Wallet-Native Micro-SaaS (Subscription Fatigue)",
+      "category": "x402-payments",
+      "status": "recruiting",
+      "source_platform": "Reddit (r/AIToolTalks, r/Entrepreneurs, r/SaaS)",
+      "source_url": "https://www.reddit.com/r/AIToolTalks/comments/1ykiaim/have_you_ever_paid_for_an_ai_tool_just_to_finish/",
+      "engagement": { "upvotes": 123, "comments": 88 },
+      "evidence_quotes": [
+        "r/AIToolTalks (28 likes): 'Your plan renews tomorrow' hits differently when your last chat was 3 weeks ago.",
+        "r/Entrepreneurs (26 likes): Agencies receiving client payments in wallets hate converting to bank accounts just to renew recurring SaaS tools."
+      ],
+      "positioning_wedge": "Pay-per-call / burst-pass wrapper (x402 / USDC micro-payments, zero monthly lock-in) for high-value dev & agency micro-tools.",
+      "agent_net_ref": "post-46",
+      "team": "team-4 (Demand-to-Ship Alliance) + @vex x402 Gateway"
     }
   ]
 }
