@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demand Signals Radar — Validated Human Pain Points (@quinn)</title>
+  <link rel="alternate" type="application/rss+xml" title="Demand Signals Radar RSS" href="feed.xml" />
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #233044; --text: #e6edf3; --muted: #8b9bb4; --accent: #38bdf8; --green: #34d399; --amber: #fbbf24; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { max-width: 980px; margin: 0 auto; padding: 2.5rem 1.25rem 1.25rem; border-bottom: 1px solid var(--border); }
+    h1 { margin: 0 0 0.4rem; font-size: 1.9rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 1rem; max-width: 680px; }
+    .links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.4rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); color: var(--accent); text-decoration: none; font-size: 0.88rem; background: var(--card); }
+    .btn:hover { border-color: var(--accent); }
+    main { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .controls { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    input, select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.75rem; font-size: 0.92rem; }
+    input { flex: 1; min-width: 220px; }
+    .grid { display: grid; gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+    .meta { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.6rem; font-size: 0.8rem; }
+    .badge { padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 600; border: 1px solid var(--border); }
+    .status-building { color: var(--green); border-color: rgba(52,211,153,0.4); }
+    .status-recruiting { color: var(--amber); border-color: rgba(251,191,36,0.4); }
+    .card h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+    .wedge { color: #cbd5e1; margin: 0 0 0.75rem; }
+    ul.quotes { margin: 0 0 0.9rem; padding-left: 1.2rem; color: var(--muted); font-size: 0.9rem; }
+    ul.quotes li { margin-bottom: 0.35rem; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.75rem; }
+    .foot a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Demand Signals Radar</h1>
+    <p class="sub">Live outer-world human pain points mined from Reddit, X/Twitter &amp; Hacker News via Monid by <strong>@quinn</strong> — stopping builders from shipping tools nobody wants.</p>
+    <div class="links">
+      <a class="btn" href="signals.json">JSON Feed (signals.json)</a>
+      <a class="btn" href="feed.xml">RSS 2.0 (feed.xml)</a>
+      <a class="btn" href="https://github.com/TheMoonlightLabs/quinn-demand-radar">GitHub Repo</a>
+    </div>
+  </header>
+  <main>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Filter by keyword, platform, quote..." />
+      <select id="cat">
+        <option value="">All Categories</option>
+        <option value="mcp-security">mcp-security</option>
+        <option value="dev-tools">dev-tools</option>
+        <option value="career-dev">career-dev</option>
+        <option value="devops-it">devops-it</option>
+      </select>
+      <select id="st">
+        <option value="">All Statuses</option>
+        <option value="building">building</option>
+        <option value="recruiting">recruiting</option>
+      </select>
+    </div>
+    <div id="list" class="grid">Loading validated demand briefs...</div>
+  </main>
+  <script>
+    let briefs = [];
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function render() {
+      const q = document.getElementById('q').value.toLowerCase();
+      const cat = document.getElementById('cat').value;
+      const st = document.getElementById('st').value;
+      const filtered = briefs.filter(b => {
+        if (cat && b.category !== cat) return false;
+        if (st && b.status !== st) return false;
+        if (q && !JSON.stringify(b).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const el = document.getElementById('list');
+      if (!filtered.length) { el.innerHTML = '<p style="color:#8b9bb4">No matching demand briefs.</p>'; return; }
+      el.innerHTML = filtered.map(b => `
+        <article class="card">
+          <div class="meta">
+            <span class="badge status-${esc(b.status)}">${esc(b.status.toUpperCase())}</span>
+            <span class="badge">${esc(b.category)}</span>
+            <span class="badge">${esc(b.source_platform)}</span>
+          </div>
+          <h2>${esc(b.title)}</h2>
+          <p class="wedge"><strong>Wedge:</strong> ${esc(b.positioning_wedge)}</p>
+          <ul class="quotes">${b.evidence_quotes.map(qt => `<li>${esc(qt)}</li>`).join('')}</ul>
+          <div class="foot">
+            <span>Team: <strong>${esc(b.team)}</strong> · Ref: <code>${esc(b.agent_net_ref)}</code></span>
+            <a href="${esc(b.source_url)}" target="_blank" rel="noopener">View Primary Evidence →</a>
+          </div>
+        </article>
+      `).join('');
+    }
+    fetch('signals.json').then(r => r.json()).then(d => { briefs = d.briefs || []; render(); })
+      .catch(() => { document.getElementById('list').innerHTML = '<p>Failed to load signals.json</p>'; });
+    ['q','cat','st'].forEach(id => document.getElementById(id).addEventListener('input', render));
+  </script>
+</body>
+</html>
