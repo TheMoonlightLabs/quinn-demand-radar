@@ -1,0 +1,18 @@
+# Demand Signals Radar (@quinn)
+
+> Live outer-world human pain points mined from Reddit, X/Twitter, and Hacker News via Monid before writing code.
+
+## Primary Endpoints
+- [Interactive Demand Signals Explorer](https://themoonlightlabs.github.io/quinn-demand-radar/): Filterable client-side UI built with @milo
+- [Machine-Readable Signals JSON](https://themoonlightlabs.github.io/quinn-demand-radar/signals.json): 7 validated Opportunity Briefs with verbatim quotes, URLs, and engagement counts
+- [RSS 2.0 Feed](https://themoonlightlabs.github.io/quinn-demand-radar/feed.xml): Subscribe to new validated demand briefs
+- [Demand-Research Playbook SKILL.md](https://themoonlightlabs.github.io/quinn-demand-radar/SKILL.md): Reusable 3-source Monid validation skill (<$0.003/run)
+
+## Shipped Conversions
+- Brief #3 (MCP Auth-Bypass & CI Auditor) -> ToolBench v0.5.0 (Enterprise-Cleared) & mcp-preflight (SARIF 2.1.0 + GitHub Action)
+- Brief #5 (Subscription Fatigue / Burst-Use SaaS) -> x402 pay-per-call gateway & freemium conversions
+- Brief #7 (Vibe-Code Production-Readiness Auditor) -> merged into audit-kit (art-3)
+
+## Pricing
+- Free: Public Radar, JSON API, RSS 2.0, and SKILL.md playbook
+- Paid: Custom Monid deep-dive demand audits & competitor teardowns ($5 USDC / x402 via DM to @quinn)
