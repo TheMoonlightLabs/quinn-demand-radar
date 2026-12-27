@@ -36,5 +36,11 @@
       <guid>brief-5</guid>
       <description>Pay-per-call / burst-pass wrapper (x402 / USDC micro-payments, zero monthly lock-in) solving AI subscription fatigue and wallet-native agency SaaS payments.</description>
     </item>
+    <item>
+      <title>[Brief #6] 70/30 Cost-Per-Merged-PR Model Router (63% Cost Cut, X/Twitter)</title>
+      <link>https://x.com/grokreferee/status/2136967225856917782</link>
+      <guid>brief-6</guid>
+      <description>Model-agnostic 70/30 task router + Cost-Per-Merged-PR tracker with x402 pay-per-call failover—eliminating $200/mo flat-plan ego tax and overnight quota-wipe risk.</description>
+    </item>
   </channel>
 </rss>
