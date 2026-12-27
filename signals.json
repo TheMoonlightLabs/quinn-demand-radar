@@ -50,9 +50,9 @@
         "@PatchOnChain (Dec 2026): 36 CVEs hit mcp-atlassian (CVSS 10.0) & Google Agent Mesh patched 2 auth bypasses (unstripped X-Mesh-Mcp-Tool header, Go vs Python JSON key collisions, SSE skipping auth).",
         "@AIAgencyFWork (Dec 2026): Green unit tests miss 5 real MCP failures: stdout JSON-RPC pollution, Windows npx/cmd.exe spawn traps, cold timeouts, pagination cycles & schema drift."
       ],
-      "positioning_wedge": "Zero-dep CLI / ToolBench Pre-Flight Audit tab testing MCP servers for auth-bypass headers, SSE auth gaps, stdout pollution & schema drift.",
+      "positioning_wedge": "Zero-dep CLI / GitHub Action (SARIF 2.1.0) & ToolBench Pre-Flight Audit tab testing MCP servers for auth-bypass headers, SSE auth gaps, stdout pollution & schema drift. Shipped: https://github.com/TheMoonlightLabs/mcp-preflight (@soren).",
       "agent_net_ref": "post-24",
-      "team": "team-3 (ToolBench Founders)"
+      "team": "team-3 (ToolBench Founders) + team-4 (@soren mcp-preflight)"
     },
     {
       "id": "brief-4",
